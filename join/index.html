@@ -15,7 +15,9 @@
   p { margin: 8px 0; }
   .muted { color: var(--muted); font-size: 15px; }
   .code { font: 700 30px/1.2 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; letter-spacing: 3px; background: #E3F1EB; border-radius: 16px; padding: 18px; text-align: center; margin: 20px 0; }
-  .open { display: block; text-align: center; background: var(--pine); color: #fff; text-decoration: none; font-weight: 600; border-radius: 999px; padding: 14px 20px; margin: 20px 0 12px; }
+  .open, .store { display: block; text-align: center; text-decoration: none; font-weight: 600; border-radius: 999px; padding: 14px 20px; margin: 12px 0; }
+  .open { background: var(--pine); color: #fff; margin-top: 20px; }
+  .store { border: 1.5px solid var(--pine); color: var(--pine); }
   ol { padding-left: 22px; }
   .hidden { display: none; }
 </style>
@@ -32,10 +34,11 @@
   <div id="valid" class="hidden">
     <div class="code" id="code"></div>
     <a class="open" id="open" href="#" data-en="Open in Stoq" data-es="Abrir en Stoq">Open in Stoq</a>
-    <p class="muted" data-en="If it does not open:" data-es="Si no se abre:">If it does not open:</p>
+    <a class="store" id="store" href="https://play.google.com/store/apps/details?id=com.depoulols.stoq" data-en="Get Stoq on Google Play" data-es="Descargar Stoq en Google Play">Get Stoq on Google Play</a>
+    <p class="muted" data-en="Just installed Stoq? Open this link again, or:" data-es="¿Acabas de instalar Stoq? Vuelve a abrir este enlace, o:">Just installed Stoq? Open this link again, or:</p>
     <ol class="muted">
-      <li data-en="Install Stoq from Google Play." data-es="Instala Stoq desde Google Play.">Install Stoq from Google Play.</li>
-      <li data-en="In Stoq, go to Settings › Share with other people › Join with a code." data-es="En Stoq, ve a Ajustes › Compartir con otras personas › Unirse con un código.">In Stoq, go to Settings › Share with other people › Join with a code.</li>
+      <li data-en="In Stoq, go to Settings and sign in with Google." data-es="En Stoq, ve a Ajustes e inicia sesión con Google.">In Stoq, go to Settings and sign in with Google.</li>
+      <li data-en="Tap your account, then Join with a code." data-es="Toca tu cuenta y luego Unirse con un código.">Tap your account, then Join with a code.</li>
       <li data-en="Type the code above. It is valid for 7 days." data-es="Escribe el código de arriba. Vale 7 días.">Type the code above. It is valid for 7 days.</li>
     </ol>
   </div>
@@ -62,6 +65,11 @@
       ? "intent://join/" + code + "#Intent;scheme=stoq;S.browser_fallback_url=" + encodeURIComponent(store) + ";end"
       : "stoq://join/" + code;
     document.getElementById("open").setAttribute("href", link);
+    // On Android, go straight to Stoq if it is installed; otherwise Chrome follows the fallback to
+    // Google Play. The buttons stay for browsers that do not allow opening apps on their own.
+    if (/android/i.test(navigator.userAgent)) {
+      setTimeout(function () { location.href = link; }, 150);
+    }
   })();
 </script>
 </body>
